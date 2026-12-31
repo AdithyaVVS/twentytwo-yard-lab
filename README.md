@@ -1,4 +1,4 @@
-# The 22 Yard Lab: IPL data pipeline
+# The 22 Yard Lab: IPL statistics
 
 Ball-by-ball data from [Cricsheet](https://cricsheet.org) (Open Data Commons Attribution License).
 
@@ -12,3 +12,11 @@ Ball-by-ball data from [Cricsheet](https://cricsheet.org) (Open Data Commons Att
     .\.venv\Scripts\python -m pipeline.validate
 
 Stop the database with `docker compose stop`.
+
+## API
+
+    .\.venv\Scripts\python -m uvicorn api.main:app --reload
+
+Open http://127.0.0.1:8000/docs to try `POST /stats/query` and `GET /meta`.
+
+`python -m query.crosscheck` compares the engine with earlier independent research.

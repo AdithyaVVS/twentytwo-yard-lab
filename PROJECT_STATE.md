@@ -93,6 +93,20 @@ Weights: volume 15, efficiency 15, consistency 10, match-winning 20, dependency 
 - Top 5 run and wicket totals match published third-party lists (web, 2026-12-31). Not yet checked
   against iplt20.com.
 
+## Milestone 2: query engine and API (written 2026-12-31)
+- GitHub (private): https://github.com/AdithyaVVS/twentytwo-yard-lab (Milestone 1 pushed).
+- `query/spec.py` (StatsQuery), `query/metrics.py`, `query/engine.py` (parameterised SQL only).
+- `api/main.py`: POST /stats/query, GET /meta. Read-only connection, 5 s statement timeout.
+- Minimums apply to the filtered figures. "won"/"lost" exclude ties. Positions are batting only.
+- CI: `.github/workflows/tests.yml` (first run not yet seen).
+- 26 tests pass in the cloud workspace. Not yet run on the owner's laptop or real data.
+- `python -m query.crosscheck`: compares RCB 2011-2017 figures with the owner's research.
+
+## Known limitations
+- No matches-played column yet; no fielding; no team or partnership statistics.
+- `total` is 0 when offset is past the last row.
+- No player search, rate limiting or caching yet.
+
 ## Next steps
-1. Put the project on GitHub (private for now).
-2. FastAPI query engine for batting and bowling: filters, qualification, sorting, with tests.
+1. Owner: unpack milestone2.zip, run pytest and crosscheck, try /docs, commit and push.
+2. Player search and profile endpoints, then the Next.js front end.
