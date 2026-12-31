@@ -93,13 +93,16 @@ Weights: volume 15, efficiency 15, consistency 10, match-winning 20, dependency 
 - Top 5 run and wicket totals match published third-party lists (web, 2026-12-31). Not yet checked
   against iplt20.com.
 
-## Milestone 2: query engine and API (written 2026-12-31)
+## Milestone 2: query engine and API (verified on owner's laptop 2026-12-31)
 - GitHub (private): https://github.com/AdithyaVVS/twentytwo-yard-lab (Milestone 1 pushed).
 - `query/spec.py` (StatsQuery), `query/metrics.py`, `query/engine.py` (parameterised SQL only).
 - `api/main.py`: POST /stats/query, GET /meta. Read-only connection, 5 s statement timeout.
 - Minimums apply to the filtered figures. "won"/"lost" exclude ties. Positions are batting only.
 - CI: `.github/workflows/tests.yml` (first run not yet seen).
-- 26 tests pass in the cloud workspace. Not yet run on the owner's laptop or real data.
+- 26 tests pass on owner's laptop and in the cloud workspace (one Starlette httpx deprecation warning).
+- Crosscheck OK on real data: Gayle, Kohli, de Villiers match the earlier pandas research exactly.
+- Sample result, strike rate in successful chases (min 1,000 runs in them; 27 players qualify):
+  Sehwag 174.30, SA Yadav 166.83, YK Pathan 159.92, Buttler 156.93, Ishan Kishan 155.15.
 - `python -m query.crosscheck`: compares RCB 2011-2017 figures with the owner's research.
 
 ## Known limitations
@@ -108,5 +111,6 @@ Weights: volume 15, efficiency 15, consistency 10, match-winning 20, dependency 
 - No player search, rate limiting or caching yet.
 
 ## Next steps
-1. Owner: unpack milestone2.zip, run pytest and crosscheck, try /docs, commit and push.
-2. Player search and profile endpoints, then the Next.js front end.
+1. Confirm Milestone 2 is committed and pushed; check the GitHub Actions run.
+2. Milestone 3: Next.js front end, starting with the Stats Explorer (check Node.js is installed).
+3. Player search and profiles; then homepage and the first article.
