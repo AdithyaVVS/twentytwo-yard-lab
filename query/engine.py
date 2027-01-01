@@ -27,7 +27,7 @@ def _lookup(conn, table, id_column, name):
     return row[0]
 
 
-def build(conn, query: StatsQuery):
+def build(conn, query: StatsQuery, *, player_id: str | None = None, breakdown: str | None = None):
     view, own, other = _SOURCES[query.discipline]
     metrics = METRICS[query.discipline]
     sort_by = query.sort_by or DEFAULT_SORT[query.discipline]
@@ -42,6 +42,8 @@ def build(conn, query: StatsQuery):
         where.append(clause)
         params.extend(values)
 
+    if player_id is not None:
+        add("s.player_id = %s", player_id)
     if f.season_from is not None:
         add("m.season >= %s", f.season_from)
     if f.season_to is not None:
@@ -69,9 +71,20 @@ def build(conn, query: StatsQuery):
         }
         add("(" + " OR ".join(conditions[r] for r in f.results) + ")")
 
+    # Profile-only dimensions use the exact same aggregate expressions as Explorer.
+    # SQL identifiers below are fixed, never supplied directly by a request.
     by_season = query.group_by == "player_season"
-    group = "s.player_id, p.name" + (", m.season" if by_season else "")
-    columns = ["s.player_id", "p.name AS player"] + (["m.season"] if by_season else [])
+    dimensions = {
+        "team": ("f.name", "team", f" JOIN franchises f ON f.franchise_id = s.{own}"),
+        "opposition": ("f.name", "opposition", f" JOIN franchises f ON f.franchise_id = s.{other}"),
+        "ground": ("g.name", "ground", " JOIN grounds g ON g.ground_id = m.ground_id"),
+        "innings": ("s.innings_no", "innings_number", ""),
+    }
+    if breakdown is not None and (breakdown not in dimensions or player_id is None or by_season):
+        raise BadQuery("Invalid player profile breakdown")
+    dimension, alias, extra_join = dimensions[breakdown] if breakdown else ("m.season", "season", "") if by_season else (None, None, "")
+    group = "s.player_id, p.name" + (f", {dimension}" if dimension else "")
+    columns = ["s.player_id", "p.name AS player"] + ([f"{dimension} AS {alias}"] if dimension else [])
     columns += [f"{sql} AS {key}" for key, (sql, _) in metrics.items()]
 
     having = []
@@ -81,19 +94,20 @@ def build(conn, query: StatsQuery):
 
     sql = (
         f"SELECT {', '.join(columns)}, count(*) OVER ()::int AS total_rows "
-        f"FROM {view} s JOIN matches m USING (match_id) JOIN players p USING (player_id) "
+        f"FROM {view} s JOIN matches m USING (match_id) JOIN players p USING (player_id)"
+        + extra_join + " "
         + (f"WHERE {' AND '.join(where)} " if where else "")
         + f"GROUP BY {group} "
         + (f"HAVING {' AND '.join(having)} " if having else "")
         + f"ORDER BY {sort_by} {query.order.upper()} NULLS LAST, p.name, s.player_id"
-        + (", m.season" if by_season else "")
+        + (f", {dimension}" if dimension else "")
         + " LIMIT %s OFFSET %s"
     )
     return sql, params + [query.limit, query.offset]
 
 
-def run(conn, query: StatsQuery):
-    sql, params = build(conn, query)
+def run(conn, query: StatsQuery, *, player_id: str | None = None, breakdown: str | None = None):
+    sql, params = build(conn, query, player_id=player_id, breakdown=breakdown)
     with conn.cursor(row_factory=dict_row) as cur:
         rows = cur.execute(sql, params).fetchall()
     total = rows[0]["total_rows"] if rows else 0

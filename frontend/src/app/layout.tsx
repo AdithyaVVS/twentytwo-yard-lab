@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PlayerSearch from "@/components/PlayerSearch";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="site-shell header-inner">
             <Link href="/" className="brand"><span className="brand-mark" aria-hidden="true">22</span><span>THE 22 YARD<span className="brand-lab"> LAB</span></span></Link>
             <nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/explore">Stats Explorer</Link><Link href="/research">Research &amp; Analysis</Link></nav>
+            <PlayerSearch/>
           </div>
         </header>
         <main id="main-content">{children}</main>
