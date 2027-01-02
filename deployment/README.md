@@ -1,6 +1,6 @@
-# Deployment preparation (not deployed yet)
+# Deployment guide
 
-The intended V1 topology is a Next.js frontend, a single FastAPI worker and a hosted PostgreSQL database. The exact free tiers, region, account eligibility and usage limits must be verified with the provider before creating any resources. Do not attach a payment method, activate a trial, or enable paid overages. V1 is IPL-only, and it must work with no LLM credentials.
+The deployed V1 topology is a Next.js frontend, a single FastAPI worker and a hosted PostgreSQL database. The exact free tiers, region, account eligibility and usage limits must be verified with the provider before creating any resources. Do not attach a payment method, activate a trial, or enable paid overages. V1 is IPL-only, and it must work with no LLM credentials.
 
 ## API settings
 - Build command: `pip install -r requirements-api.txt`
@@ -27,4 +27,30 @@ The existing loader rebuilds tables/materialized views in one transaction; do no
 2. Load and validate the actual dataset on the isolated hosted DB; verify counts, dataset dates and independent RCB cross-check.
 3. Deploy API; test live/ready and a representative query. Confirm no error discloses credentials.
 4. Deploy frontend with API_BASE_URL; verify UI against the real deployed backend, including cold starts and offline research.
-5. Check CI and usage dashboard. At this milestone no hosted infrastructure is created.
+5. Check CI and usage dashboard. See the live deployment status below.
+
+## Live deployment status ? 2027-01-02
+
+| Component | Configuration |
+|---|---|
+| Frontend | https://twentytwo-yard-lab.vercel.app/ |
+| Backend | https://twentytwo-yard-lab-api.onrender.com |
+| Database | Neon PostgreSQL |
+| API database role | yardlab_api |
+| Frontend root | frontend |
+| Frontend install | npm ci |
+| Frontend build | npm run build |
+| API Python version | 3.13.7 |
+| API workers | 1 |
+| Health check path | /health/live |
+| Deployment plans | Free tiers |
+
+Neon import and all eight validation checks passed.
+Backend health and metadata checks passed.
+Core frontend functionality passed a live browser smoke test.
+
+Credentials are managed separately from source control.
+The ingestion/owner role must not be substituted for the API role.
+
+Pending: mobile verification, explicit cold-start testing, load testing,
+and continued monitoring of provider quotas.

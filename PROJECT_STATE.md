@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2027-01-02. Stage: **Milestone 4 committed (5a9c4c1); Milestone 5 production-readiness update implemented and tested in workspace, pending owner verification.**
+Last updated: 2027-01-02. Stage: **V1.0 deployed and core production functionality verified; final mobile check and release tag pending.**
 
 ## Vision (confirmed by owner)
 Public IPL cricket website with two equal pillars: **Stats Explorer** and **Research & Analysis**.
@@ -111,16 +111,46 @@ Weights: volume 15, efficiency 15, consistency 10, match-winning 20, dependency 
 - Research CSV exports frozen under research/rcb-batting-importance; snapshot builder checks weights and match-level exports. 61.52% of team runs in shared XI came from trio. All four model variants favour Gayle, but Kohli leads full-era leave-2012-out.
 - Milestone 4 Git commit 5a9c4c1, pushed successfully. Source ZIP tracked to allow public download.
 
-## Milestone 5: production readiness (pending local verification)
+## Milestone 5: production readiness (verified)
 - Process-local bounded LRU 5-minute cache for successful stats/meta/search/profile replies; cache hits open no database connection. Limits 512 entries, 16 MiB payload, 256 KiB per reply; disable with CACHE_TTL_SECONDS=0.
 - Process-local fixed window request limits (180/peer/minute, 360 total/minute), 16 KiB POST body, bounded query spec, 4 DB slots, 5 s connection and statement timeouts. Proxy clients may share a rate budget.
 - /health/live independent of PostgreSQL; /health/ready checks nonempty matches and views, uncached.
 - /meta now supplies live match, player and delivery counts. /methodology shows coverage and searchable static glossary, formula notes; glossary remains accessible when API is unavailable.
 - Fixed pagination total on a page beyond the end. Added safe API error messages and shared frontend request handling.
-- CI includes frontend lint, type-check, production build, glossary and reproducibility checks; not yet run on GitHub for M5.
+- CI includes frontend lint, type-check, production build, glossary and reproducibility checks; both GitHub Actions workflows passed after the cross-platform checksum fix.
 - Serial benchmark script reports HIT/MISS timings and checks repeated output equality. Workspace ran on tiny 3-match fixture, not complete IPL data; owner should run on actual 1,243-match DB.
 - Local development unchanged; deployment/README.md, requirements-api.txt and optional Dockerfile.api prepare portable deployment. No hosted accounts/resources created. Docker image not built in workspace.
 - Workspace verification: 45 tests passed on PostgreSQL 16, actual frontend npm lock install, lint, TypeScript, production build and Chromium integration (real fixture API and DB). Two non-blocking Python dependency warnings plus existing ESLint peer-dependency warning.
+
+
+## Milestone 6: cloud deployment
+
+Completed on 2027-01-02.
+
+- Frontend: https://twentytwo-yard-lab.vercel.app/
+- Backend: https://twentytwo-yard-lab-api.onrender.com
+- Neon PostgreSQL: all 1,243 matches imported successfully.
+- All eight cloud validation checks passed.
+- Dedicated SQL-created yardlab_api role has read access to application
+  tables and materialized views; checked write and schema-create privileges
+  were absent. Read-only transaction setting and fresh login verified.
+- API deployed to Render using requirements-api.txt and one Uvicorn worker.
+- Frontend deployed to Vercel from the frontend subdirectory.
+- API_BASE_URL points to Render. No database secret is supplied to Vercel.
+- Owner verified backend health and metadata endpoints.
+- Live browser smoke test: homepage, batting and bowling queries, sorting,
+  pagination, all-metrics toggle, custom season/team filters, full-name
+  player search, player profile, research article model switching and
+  methodology glossary passed.
+- Successful chases: 27 qualified players; all five leading strike rates
+  reproduced exactly.
+- RCB 2016 run leaders: Kohli 973, de Villiers 687, Rahul 397.
+- Kohli career profile: 9,336 runs and average 40.42.
+- Local PostgreSQL size: 56 MB.
+- Mobile verification, explicit cold-start testing and simultaneous-user
+  load testing remain outstanding.
+- Production is on free hosting plans. Do not activate paid overages
+  or assume the current plans are suitable for commercial use.
 
 ## Known limitations
 - Explorer does not expose a matches-played metric; profiles show recorded listed matches, not confirmed participation. No fielding, team or partnership statistics.
@@ -129,7 +159,11 @@ Weights: volume 15, efficiency 15, consistency 10, match-winning 20, dependency 
 - AI statistical and research assistants not yet implemented. Free quota exhaustion must not break non-AI features.
 
 ## Next steps
-1. Owner runs M5 tests, real-IPL benchmark, local UI and confirms GitHub Actions after committing.
-2. Verify current free hosting terms and choose deployment plan; deploy only after owner approval.
-3. V1.1 natural-language statistical assistant via validated StatsQuery (not free-form SQL).
-4. V1.2 evidence-based research assistant with appropriate retrieval and evaluations.
+
+1. Complete the mobile smoke test and create the v1.0.0 Git release.
+2. V1.1: implement natural-language statistics through validated StatsQuery
+   specifications and deterministic tool execution, not unrestricted LLM SQL.
+3. Build a statistical assistant evaluation suite using known query results
+   and unsupported-question cases.
+4. V1.2: evidence-based research assistant with retrieval and evaluations.
+5. Add more research articles and improve interaction based on user feedback.
