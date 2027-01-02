@@ -100,6 +100,8 @@ def test_cache_hit_uses_no_provider_quota_or_database(setup):
     assert first.headers["X-Cache"] == "MISS" and second.headers["X-Cache"] == "HIT"
     assert first.json() == second.json()
     assert first.json()["definition"] == "Runs conceded per six balls"
+    assert first.json()["presentation"]["identity"] == "The Lab Analyst"
+    assert first.json()["presentation"]["takeaway"] == first.json()["definition"]
     assert first.headers["Cache-Control"] == "no-store"
     assert planner.plan.call_count == quota.reserve.call_count == load.call_count == execute.call_count == 1
     clock[0] = 11
@@ -253,3 +255,68 @@ def test_endpoint_returns_actual_query_engine_results(setup, player_conn, monkey
     assert result.json()["total"] == expected["total"] == 1
     assert result.json()["rows"][0]["player"] == "V Kohli"
     assert result.json()["rows"][0]["strike_rate"] == 200
+    assert "200.00" in result.json()["presentation"]["takeaway"]
+
+
+def test_provider_400_only_exposes_allowlisted_machine_code(setup):
+    from assistant.groq_planner import GroqPlanner
+    client, runtime, _, quota, _, execute, _ = setup
+    runtime.planner = GroqPlanner("gsk_test", transport=httpx.MockTransport(lambda _: httpx.Response(
+        400, json={"error":{"code":"tool_use_failed", "message":"SECRET", "failed_generation":"PRIVATE_GENERATION"}})))
+    response = client.post("/assistant/query", json=QUESTION)
+    assert response.status_code == 503
+    assert response.json()["reason"] == "provider_http_error"
+    assert response.json()["provider_http_status"] == 400
+    assert response.json()["provider_code"] == "tool_use_failed"
+    assert "SECRET" not in response.text and "PRIVATE_GENERATION" not in response.text
+    assert quota.reserve.call_count == 1 and not execute.called
+
+
+def test_provider_unknown_error_code_not_exposed(setup):
+    from assistant.groq_planner import GroqPlanner
+    client, runtime, _, _, _, _, _ = setup
+    runtime.planner = GroqPlanner("gsk_test", transport=httpx.MockTransport(lambda _: httpx.Response(
+        400, json={"error":{"code":"gsk_PRIVATE", "message":"gsk_PRIVATE"}})))
+    response = client.post("/assistant/query", json=QUESTION)
+    assert response.status_code == 503
+    assert response.json()["provider_http_status"] == 400
+    assert "provider_code" not in response.json() and "gsk_PRIVATE" not in response.text
+
+
+def test_provider_bad_envelope_diagnostic(setup):
+    from assistant.groq_planner import GroqPlanner
+    client, runtime, _, _, _, execute, _ = setup
+    runtime.planner = GroqPlanner("gsk_test", transport=httpx.MockTransport(lambda _: httpx.Response(
+        200, json={"choices": [{"finish_reason": "stop", "message": {"content": "UNSAFE"}}]})))
+    response = client.post("/assistant/query", json=QUESTION)
+    assert response.status_code == 503 and response.json()["reason"] == "tool_envelope"
+    assert "UNSAFE" not in response.text and not execute.called
+
+
+def test_rejected_provider_generation_is_never_executed_or_exposed(setup):
+    from assistant.groq_planner import GroqPlanner
+    client, runtime, _, quota, _, execute, _ = setup
+    rejected = '{"name":"rankings","arguments":{"query":{"discipline":"batting","sort_by":"dot_percentage","minimum":{"balls":2000}}}}'
+    import json
+    runtime.planner = GroqPlanner("gsk_test", transport=httpx.MockTransport(lambda _: httpx.Response(
+        400, json={"error": {"code":"tool_use_failed", "message":"PRIVATE_ERROR", "failed_generation":rejected}})))
+    response = client.post("/assistant/query", json={"question":"Lowest batting dot percentage with 2000 balls"})
+    assert response.status_code == 503
+    assert response.json()["tool_diagnostic"] == "valid_plan_shape"
+    assert response.json()["provider_code"] == "tool_use_failed"
+    assert "PRIVATE_ERROR" not in response.text and "dot_percentage" not in response.text
+    assert quota.reserve.call_count == 1 and not execute.called
+
+
+def test_local_guard_endpoint_needs_no_provider_or_quota(setup):
+    client, _, planner, quota, load, execute, _ = setup
+    load.return_value = CATALOG.model_copy(update={"player_names": ("V Kohli", "RG Sharma")})
+    cases = [
+        ("Top IPL run scorers in the 2007 season", "outside_coverage"),
+        ("Compare Virat Kohli and Rohit Sharma's full IPL batting careers side by side", "unsupported_operation"),
+    ]
+    for question, reason in cases:
+        response = client.post("/assistant/query", json={"question": question})
+        assert response.status_code == 200 and response.json()["reason"] == reason
+        assert response.json()["plan_source"] == "local_guard"
+    assert not planner.plan.called and not quota.reserve.called and not execute.called

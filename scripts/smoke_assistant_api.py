@@ -30,6 +30,16 @@ def main():
                           "order": "desc", "limit": 5, "offset": 0}
         if result["query"] != expected_query:
             raise SystemExit(f"Unexpected query intent: {result['query']}")
+        presentation = result.get("presentation", {})
+        if presentation.get("identity") != "The Lab Analyst" or not presentation.get("takeaway"):
+            raise SystemExit("Assistant presentation layer is missing.")
+        print("\n" + presentation["identity"] + ": " + presentation["takeaway"])
+        for observation in presentation["observations"]:
+            print("Worth noting:", observation)
+        for context in presentation["context"]:
+            print("Context:", context)
+        for suggestion in presentation["suggestions"]:
+            print("Explore further:", suggestion["question"])
         print("Applied query:", json.dumps(result["query"]))
         print("Qualifying rows:", result["total"])
         for row in result["rows"]:

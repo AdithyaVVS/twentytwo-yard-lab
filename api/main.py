@@ -179,15 +179,27 @@ def player_profile(player_id: str = Path(min_length=1, max_length=80), conn=Depe
     return cached(conn, "profile", player_id, calculate)
 
 
+def build_assistant_catalog(conn, meta=None):
+    # Keep registry names local. The planner sees only a recognized subject,
+    # never the full roster or registry IDs.
+    meta = build_meta(conn) if meta is None else meta
+    names = [row[0] for row in conn.execute("SELECT name FROM players ORDER BY name")]
+    return Catalog.from_meta(meta, player_names=names)
+
+
 def load_assistant_catalog():
     conn = LazyConnection(DATABASE_URL)
     try:
-        # Reuse trusted metadata already in the regular API's cache if present.
+        # Reuse trusted regular metadata and cache the private registry catalog.
+        key = (conn.namespace, "assistant_catalog", "")
+        found = cache.get(key)
+        if found is not None:
+            return Catalog.model_validate_json(found)
         meta_key = (conn.namespace, "meta", "")
         found = cache.get(meta_key)
-        if found is not None:
-            return Catalog.from_meta(json.loads(found))
-        return Catalog.from_meta(build_meta(conn))
+        catalog = build_assistant_catalog(conn, json.loads(found) if found is not None else None)
+        cache.put(key, catalog.model_dump_json().encode("utf-8"))
+        return catalog
     finally:
         conn.close()
 

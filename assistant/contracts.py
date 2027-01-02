@@ -64,9 +64,11 @@ class Catalog(StrictModel):
     coverage: Coverage
     teams: tuple[str, ...]
     grounds: tuple[str, ...]
+    # Local-only registry names. Duplicate names remain ambiguous at execution.
+    player_names: tuple[str, ...] = ()
 
     @classmethod
-    def from_meta(cls, meta: dict) -> Catalog:
+    def from_meta(cls, meta: dict, *, player_names=()) -> Catalog:
         # The existing /meta is the source of truth; ignore its unrelated counts.
         coverage = meta["coverage"]
         latest = coverage["latest_match"]
@@ -81,6 +83,7 @@ class Catalog(StrictModel):
             ),
             teams=tuple(meta["teams"]),
             grounds=tuple(meta["grounds"]),
+            player_names=tuple(player_names),
         )
 
 

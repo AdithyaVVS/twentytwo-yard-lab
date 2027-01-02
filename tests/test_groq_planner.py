@@ -207,3 +207,55 @@ def test_all_corpus_questions_and_expected_queries_validate():
             if case.player:
                 body["player_name"] = case.player
             parse_plan(json.dumps(body))
+
+
+def test_provider_schema_has_concrete_types_and_actual_query_bounds():
+    for tool in tool_definitions():
+        schema = tool["function"]["parameters"]
+        assert '"anyOf"' not in json.dumps(schema)
+        if "query" not in schema["properties"]:
+            continue
+        properties = schema["properties"]["query"]["properties"]
+        assert properties["limit"]["maximum"] == 20
+        assert properties["offset"]["maximum"] == 0
+        assert properties["filters"]["properties"]["positions"]["items"]["type"] == "integer"
+        assert properties["minimum"]["properties"]["balls"]["type"] == "integer"
+        assert "dot_percentage" in properties["sort_by"]["enum"]
+        assert "balls_faced" not in properties["minimum"]["properties"]
+        assert properties["minimum"]["additionalProperties"] is False
+
+
+def test_dot_percentage_tool_arguments_use_one_known_metric_and_minimum():
+    calls = []
+    args = {"query": {"discipline": "batting", "sort_by": "dot_percentage",
+                      "order": "asc", "minimum": {"balls": 2000}, "limit": 5}}
+    planner = planner_for(httpx.Response(200, json=envelope(json.dumps(args), "rankings")), calls)
+    question = "Top 5 IPL batters with the lowest batting dot-ball percentage, minimum 2000 balls faced."
+    plan = parse_plan(planner.plan(question, CATALOG))
+    assert plan.query.sort_by == "dot_percentage"
+    assert plan.query.order == "asc"
+    assert plan.query.minimum.balls == 2000
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("generation, diagnostic", [
+    (None, "generation_absent"),
+    ("unrecognized gsk_private", "generation_unrecognized"),
+    ('{"name":"gsk_private","arguments":{}}', "unknown_tool"),
+    ('{"name":"rankings","arguments":{"query":{"discipline":"batting","sort_by":"dot_ball_percentage"}}}', "invalid_arguments"),
+    ('<function=rankings>{"query":{"discipline":"batting","sort_by":"dot_percentage","minimum":{"balls_faced":2000}}}</function>', "invalid_arguments"),
+    ('{"name":"rankings","parameters":{"query":{"discipline":"batting","sort_by":"dot_percentage","order":"asc","minimum":{"balls":2000}}}}', "valid_plan_shape"),
+])
+def test_rejected_generation_gets_only_a_controlled_diagnostic(generation, diagnostic):
+    from assistant.groq_planner import ProviderFailure
+    calls = []
+    planner = planner_for(httpx.Response(400, json={"error": {
+        "code": "tool_use_failed", "failed_generation": generation,
+        "message": "gsk_private",
+    }}), calls)
+    with pytest.raises(ProviderFailure) as exc:
+        planner.plan(QUESTION, CATALOG)
+    assert exc.value.tool_diagnostic == diagnostic
+    assert exc.value.provider_code == "tool_use_failed"
+    assert "gsk_private" not in str(exc.value)
+    assert len(calls) == 1

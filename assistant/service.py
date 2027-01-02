@@ -7,6 +7,7 @@ from assistant.contracts import (
     AssistantRequest, Catalog, ClarifyPlan, InvalidPlan, MetricPlan, PlayerStatsPlan,
     RankingPlan, UnsupportedPlan, parse_plan,
 )
+from assistant.intent_checks import check_intent, preflight_intent, simple_player_plan
 from query.engine import BadQuery, run
 from query.metrics import METRICS
 from query.players import search
@@ -146,8 +147,14 @@ def execute_raw_plan(raw: str, catalog: Catalog, conn=None) -> dict:
 
 def answer_question(request: AssistantRequest, planner: Planner, catalog: Catalog, conn=None) -> dict:
     """Entry point for a future LLM or a deterministic mock planner."""
+    early = preflight_intent(request.question, catalog)
+    if early is not None:
+        return early
+    local = simple_player_plan(request.question, catalog)
+    if local is not None:
+        return execute_raw_plan(local, catalog, conn)
     try:
         raw = planner.plan(request.question, catalog)
     except PlannerUnavailable:
         return {"status": "unavailable", "message": "The statistical assistant is temporarily unavailable. Use the Stats Explorer directly."}
-    return execute_raw_plan(raw, catalog, conn)
+    return check_intent(request.question, raw, catalog) or execute_raw_plan(raw, catalog, conn)

@@ -6,9 +6,10 @@ import time
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
 
-from api.main import build_meta
+from api.main import build_assistant_catalog
 from assistant.contracts import AssistantRequest, Catalog
 from assistant.evaluation import CASES, assess
+from assistant.intent_checks import check_intent, preflight_intent, simple_player_plan
 from assistant.groq_planner import DEFAULT_MODEL, MODELS, GroqPlanner
 from assistant.service import PlannerUnavailable, execute_raw_plan
 from pipeline.config import DATABASE_URL
@@ -41,7 +42,7 @@ def main():
     except PlannerUnavailable as exc:
         raise SystemExit(str(exc)) from None
     with connection() as conn:
-        catalog = Catalog.from_meta(build_meta(conn))
+        catalog = build_assistant_catalog(conn)
     print(f"LIVE GROQ PLANNER | {planner.model} | IPL {catalog.coverage.first_season}-{catalog.coverage.last_season}")
     print("Only the question and catalog go to Groq; statistics come from PostgreSQL.", flush=True)
 
@@ -49,15 +50,23 @@ def main():
         request = AssistantRequest(question=question)
         print(f"\nQuestion: {request.question}", flush=True)
         started = time.monotonic()
-        try:
-            raw = planner.plan(request.question, catalog)
-        except PlannerUnavailable as exc:
-            # Adapter errors are controlled messages and contain no response bodies.
-            print(f"Provider unavailable: {exc}", flush=True)
-            return None
+        early = preflight_intent(request.question, catalog)
+        if early is not None:
+            print(f"Local guard (no provider call): {early['message']}")
+            return early
+        raw = simple_player_plan(request.question, catalog)
+        if raw is not None:
+            print("Local profile query (no provider call)", flush=True)
+        else:
+            try:
+                raw = planner.plan(request.question, catalog)
+            except PlannerUnavailable as exc:
+                # Adapter errors are controlled messages and contain no response bodies.
+                print(f"Provider unavailable: {exc}", flush=True)
+                return None
         # No DB connection was held while waiting for the model.
         with connection() as conn:
-            result = execute_raw_plan(raw, catalog, conn)
+            result = check_intent(request.question, raw, catalog) or execute_raw_plan(raw, catalog, conn)
         print(f"Elapsed: {time.monotonic() - started:.2f}s | Status: {result['status']}")
         if "query" in result:
             print("Applied query:", json.dumps(result["query"], ensure_ascii=False))
