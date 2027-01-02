@@ -167,3 +167,29 @@ Completed on 2027-01-02.
    and unsupported-question cases.
 4. V1.2: evidence-based research assistant with retrieval and evaluations.
 5. Add more research articles and improve interaction based on user feedback.
+
+## V1.1 Development Checkpoint — 2027-01-02
+
+- V1.0 remains deployed and operational.
+- Working branch: feat/ai-statistical-assistant.
+- Milestone 1.1.1: deterministic assistant foundation completed.
+- Milestone 1.1.2: Groq GPT-OSS 120B tool calling implemented.
+- Automated tests: 115 passed in development workspace.
+- Live AI evaluation improved from 4/10 to 10/10.
+- Action-specific tool schemas resolved validation failures.
+- LLM interprets questions; PostgreSQL calculates statistics.
+- Assistant identity proposed: The Lab Analyst.
+- Feature name proposed: Ask the Lab.
+- No public AI endpoint or frontend integration yet.
+
+NEXT: Milestone 1.1.3
+- Assistant API endpoint
+- Separate AI quota protection
+- Caching
+- Grounded statistical insights
+- Expanded evaluation
+- Frontend integration afterwards
+
+Constraints remain: zero-cost deployment, IPL only,
+no unrestricted SQL, no fabricated statistics.
+
