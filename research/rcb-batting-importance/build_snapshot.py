@@ -105,7 +105,7 @@ def main():
     trio=sum(int(r["Runs"]) for r in matches if r["Together"]=="True")
     snapshot=dict(weights=WEIGHTS,players=PLAYERS,models=models,sharedTeamRuns=total,trioRuns=trio,
                   seasons=season_rows,exclusions=omit,fullExclusions=full_omit,outcomes=outcomes,rescue=rescue,after=after,splits=split,
-                  sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCE.glob("*.csv"))})
+                  sources={p.name:hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in sorted(SOURCE.glob("*.csv"))})
     if args.check:
         if not OUT.exists() or json.loads(OUT.read_text(encoding="utf-8")) != snapshot:
             raise SystemExit("Published research snapshot differs from the validated CSVs.")
