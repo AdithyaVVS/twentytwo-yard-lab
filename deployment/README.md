@@ -52,5 +52,5 @@ Core frontend functionality passed a live browser smoke test.
 Credentials are managed separately from source control.
 The ingestion/owner role must not be substituted for the API role.
 
-Pending: mobile verification, explicit cold-start testing, load testing,
-and continued monitoring of provider quotas.
+Owner confirmed satisfactory mobile testing and successful GitHub Actions.
+Pending: explicit cold-start testing, load testing and continued monitoring of provider quotas.

@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2027-01-02. Stage: **V1.0 deployed and core production functionality verified; final mobile check and release tag pending.**
+Last updated: 2027-01-02. Stage: **V1.0 deployed and release baseline verified, including owner mobile testing and successful GitHub Actions.**
 
 ## Vision (confirmed by owner)
 Public IPL cricket website with two equal pillars: **Stats Explorer** and **Research & Analysis**.
@@ -147,8 +147,8 @@ Completed on 2027-01-02.
 - RCB 2016 run leaders: Kohli 973, de Villiers 687, Rahul 397.
 - Kohli career profile: 9,336 runs and average 40.42.
 - Local PostgreSQL size: 56 MB.
-- Mobile verification, explicit cold-start testing and simultaneous-user
-  load testing remain outstanding.
+- Owner confirmed satisfactory mobile testing and passing GitHub Actions.
+- Explicit cold-start testing and simultaneous-user load testing remain outstanding.
 - Production is on free hosting plans. Do not activate paid overages
   or assume the current plans are suitable for commercial use.
 
@@ -160,7 +160,7 @@ Completed on 2027-01-02.
 
 ## Next steps
 
-1. Complete the mobile smoke test and create the v1.0.0 Git release.
+1. Create the v1.0.0 Git release from the verified baseline.
 2. V1.1: implement natural-language statistics through validated StatsQuery
    specifications and deterministic tool execution, not unrestricted LLM SQL.
 3. Build a statistical assistant evaluation suite using known query results
