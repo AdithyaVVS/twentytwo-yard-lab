@@ -4,7 +4,7 @@ import Link from "next/link";
 import { profileHref } from "@/lib/players";
 import {
   type Discipline, type Filters, type Minimum, type Meta, type Outcome, type StatsQuery, type StatsResult,
-  allColumns, coreColumns, defaultQuery, formatMetric, metricLabel, metricOrder, presets, summarize, queryError,
+  allColumns, coreColumns, defaultQuery, formatMetric, metricLabel, metricOrder, presets, researchPresets, summarize, queryError,
 } from "@/lib/stats";
 
 const outcomes: Outcome[] = ["won", "lost", "tied", "no result"];
@@ -23,7 +23,7 @@ async function jsonRequest<T>(path: string, options: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 export default function Explorer({ initialPreset }: { initialPreset?: string }) {
-  const initial = presets.find(p => p.id === initialPreset)?.query ?? defaultQuery();
+  const initial = [...presets, ...researchPresets].find(p => p.id === initialPreset)?.query ?? defaultQuery();
   const [draft, setDraft] = useState<StatsQuery>(initial);
   const [applied, setApplied] = useState<StatsQuery>(initial);
   const [meta, setMeta] = useState<Meta | null>(null);

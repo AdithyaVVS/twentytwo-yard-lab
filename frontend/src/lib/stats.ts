@@ -83,3 +83,15 @@ export function queryError(q: StatsQuery): string | null {
   for (const value of Object.values(q.minimum)) if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) return "Minimums must be non-negative whole numbers.";
   return null;
 }
+
+// Article-related queries are separate from the general discovery presets.
+// These are ordinary Explorer queries, not the research model's shared-XI samples.
+const rcbEra: Filters = { team: "Royal Challengers Bengaluru", season_from: 2011, season_to: 2017 };
+export const researchPresets: typeof presets = [
+  { id: "rcb-era", title: "RCB run scorers, 2011–2017", detail: "All recorded RCB batting innings in the era",
+    query: { ...defaultQuery(), filters: rcbEra, sort_by: "runs" } },
+  { id: "rcb-era-first", title: "RCB batting first, 2011–2017", detail: "All recorded batting-first innings in the era",
+    query: { ...defaultQuery(), filters: { ...rcbEra, innings: 1 }, sort_by: "runs" } },
+  { id: "rcb-era-chases", title: "RCB chasing, 2011–2017", detail: "All recorded chases in the era",
+    query: { ...defaultQuery(), filters: { ...rcbEra, innings: 2 }, sort_by: "runs" } },
+];

@@ -1,0 +1,889 @@
+{
+  "weights": {
+    "Volume": 15,
+    "Efficiency": 15,
+    "Consistency": 10,
+    "Wins": 20,
+    "Dependency": 15,
+    "Pressure": 15,
+    "Tactical": 10
+  },
+  "players": [
+    "CH Gayle",
+    "V Kohli",
+    "AB de Villiers"
+  ],
+  "models": [
+    {
+      "scope": "Shared",
+      "games": 76,
+      "wins": 41,
+      "minWeightMargin": 12.853867750000006,
+      "players": [
+        {
+          "player": "CH Gayle",
+          "Games": 76.0,
+          "Mat": 76.0,
+          "Inns": 76.0,
+          "Runs": 2896.0,
+          "BF": 1897.0,
+          "Outs": 67.0,
+          "Ave": 43.22388,
+          "SR": 152.6621,
+          "Share": 23.63696,
+          "Safe": 64.47368,
+          "UsefulPct": 50.0,
+          "WinRuns": 2078.0,
+          "WinShare": 30.04193,
+          "WinLead": 43.90244,
+          "TopInWins": 18.0,
+          "GapPerGame": 13.80263,
+          "Carry": 30.26316,
+          "PressBF": 279.0,
+          "PressRuns": 406.0,
+          "PressOut": 10.0,
+          "PressAve": 40.6,
+          "PressSR": 145.51971,
+          "PPBF": 965.0,
+          "PPSR": 126.94301,
+          "MiddleBF": 688.0,
+          "MiddleSR": 163.37209,
+          "DeathBF": 154.0,
+          "DeathSR": 217.53247,
+          "PhaseIndex": 124.71532,
+          "Score": 97.4548,
+          "Rank": 1.0,
+          "Volume": 100.0,
+          "Efficiency": 95.57134,
+          "Consistency": 95.53922,
+          "Wins": 100.0,
+          "Dependency": 100.0,
+          "Pressure": 93.08525,
+          "Tactical": 96.02395
+        },
+        {
+          "player": "V Kohli",
+          "Games": 76.0,
+          "Mat": 76.0,
+          "Inns": 76.0,
+          "Runs": 2626.0,
+          "BF": 1976.0,
+          "Outs": 62.0,
+          "Ave": 42.35484,
+          "SR": 132.89474,
+          "Share": 21.43324,
+          "Safe": 67.10526,
+          "UsefulPct": 52.63158,
+          "WinRuns": 1625.0,
+          "WinShare": 23.49284,
+          "WinLead": 26.82927,
+          "TopInWins": 11.0,
+          "GapPerGame": 6.30263,
+          "Carry": 27.63158,
+          "PressBF": 236.0,
+          "PressRuns": 253.0,
+          "PressOut": 15.0,
+          "PressAve": 16.86667,
+          "PressSR": 107.20339,
+          "PPBF": 559.0,
+          "PPSR": 99.10555,
+          "MiddleBF": 1022.0,
+          "MiddleSR": 125.92955,
+          "DeathBF": 253.0,
+          "DeathSR": 199.20949,
+          "PhaseIndex": 103.8798,
+          "Score": 76.97999,
+          "Rank": 2.0,
+          "Volume": 90.6768,
+          "Efficiency": 88.66528,
+          "Consistency": 100.0,
+          "Wins": 69.65565,
+          "Dependency": 68.48344,
+          "Pressure": 52.51237,
+          "Tactical": 79.98174
+        },
+        {
+          "player": "AB de Villiers",
+          "Games": 76.0,
+          "Mat": 76.0,
+          "Inns": 70.0,
+          "Runs": 2015.0,
+          "BF": 1203.0,
+          "Outs": 52.0,
+          "Ave": 38.75,
+          "SR": 167.49792,
+          "Share": 16.44629,
+          "Safe": 61.42857,
+          "UsefulPct": 45.71429,
+          "WinRuns": 1321.0,
+          "WinShare": 19.09787,
+          "WinLead": 14.63415,
+          "TopInWins": 6.0,
+          "GapPerGame": 3.31579,
+          "Carry": 10.52632,
+          "PressBF": 302.0,
+          "PressRuns": 510.0,
+          "PressOut": 14.0,
+          "PressAve": 36.42857,
+          "PressSR": 168.87417,
+          "PPBF": 157.0,
+          "PPSR": 140.12739,
+          "MiddleBF": 672.0,
+          "MiddleSR": 145.53571,
+          "DeathBF": 342.0,
+          "DeathSR": 230.11696,
+          "PhaseIndex": 129.87939,
+          "Score": 71.91065,
+          "Rank": 3.0,
+          "Volume": 69.57873,
+          "Efficiency": 94.82476,
+          "Consistency": 89.19888,
+          "Wins": 48.45204,
+          "Dependency": 29.40274,
+          "Pressure": 94.86277,
+          "Tactical": 100.0
+        }
+      ]
+    },
+    {
+      "scope": "Full",
+      "games": 104,
+      "wins": 52,
+      "minWeightMargin": 1.5360330000000033,
+      "players": [
+        {
+          "player": "CH Gayle",
+          "Games": 104.0,
+          "Mat": 82.0,
+          "Inns": 82.0,
+          "Runs": 3152.0,
+          "BF": 2062.0,
+          "Outs": 72.0,
+          "Ave": 43.77778,
+          "SR": 152.8613,
+          "Share": 19.05683,
+          "Safe": 64.63415,
+          "UsefulPct": 51.21951,
+          "WinRuns": 2301.0,
+          "WinShare": 26.32723,
+          "WinLead": 38.46154,
+          "TopInWins": 20.0,
+          "GapPerGame": 10.875,
+          "Carry": 24.03846,
+          "PressBF": 315.0,
+          "PressRuns": 458.0,
+          "PressOut": 11.0,
+          "PressAve": 41.63636,
+          "PressSR": 145.39683,
+          "PPBF": 1038.0,
+          "PPSR": 126.30058,
+          "MiddleBF": 763.0,
+          "MiddleSR": 164.74443,
+          "DeathBF": 171.0,
+          "DeathSR": 217.54386,
+          "PhaseIndex": 124.47697,
+          "Score": 94.80884,
+          "Rank": 1.0,
+          "Volume": 85.23526,
+          "Efficiency": 97.80645,
+          "Consistency": 91.5227,
+          "Wins": 100.0,
+          "Dependency": 90.32258,
+          "Pressure": 97.67949,
+          "Tactical": 100.0
+        },
+        {
+          "player": "V Kohli",
+          "Games": 104.0,
+          "Mat": 101.0,
+          "Inns": 101.0,
+          "Runs": 3698.0,
+          "BF": 2809.0,
+          "Outs": 84.0,
+          "Ave": 44.02381,
+          "SR": 131.64827,
+          "Share": 22.35792,
+          "Safe": 71.28713,
+          "UsefulPct": 55.44554,
+          "WinRuns": 2059.0,
+          "WinShare": 23.55835,
+          "WinLead": 25.0,
+          "TopInWins": 13.0,
+          "GapPerGame": 7.76923,
+          "Carry": 29.80769,
+          "PressBF": 503.0,
+          "PressRuns": 589.0,
+          "PressOut": 20.0,
+          "PressAve": 29.45,
+          "PressSR": 117.09742,
+          "PPBF": 885.0,
+          "PPSR": 103.38983,
+          "MiddleBF": 1419.0,
+          "MiddleSR": 125.5814,
+          "DeathBF": 363.0,
+          "DeathSR": 198.34711,
+          "PhaseIndex": 103.27658,
+          "Score": 86.37991,
+          "Rank": 2.0,
+          "Volume": 100.0,
+          "Efficiency": 91.41285,
+          "Consistency": 100.0,
+          "Wins": 77.24142,
+          "Dependency": 85.7206,
+          "Pressure": 73.76508,
+          "Tactical": 82.96842
+        },
+        {
+          "player": "AB de Villiers",
+          "Games": 104.0,
+          "Mat": 98.0,
+          "Inns": 91.0,
+          "Runs": 2745.0,
+          "BF": 1727.0,
+          "Outs": 69.0,
+          "Ave": 39.78261,
+          "SR": 158.94615,
+          "Share": 16.59613,
+          "Safe": 62.63736,
+          "UsefulPct": 47.25275,
+          "WinRuns": 1632.0,
+          "WinShare": 18.67277,
+          "WinLead": 19.23077,
+          "TopInWins": 10.0,
+          "GapPerGame": 4.15385,
+          "Carry": 14.42308,
+          "PressBF": 465.0,
+          "PressRuns": 709.0,
+          "PressOut": 21.0,
+          "PressAve": 33.7619,
+          "PressSR": 152.47312,
+          "PPBF": 258.0,
+          "PPSR": 127.13178,
+          "MiddleBF": 980.0,
+          "MiddleSR": 140.10204,
+          "DeathBF": 457.0,
+          "DeathSR": 221.88184,
+          "PhaseIndex": 123.16031,
+          "Score": 76.12847,
+          "Rank": 3.0,
+          "Volume": 74.22931,
+          "Efficiency": 95.18306,
+          "Consistency": 86.545,
+          "Wins": 60.46284,
+          "Dependency": 43.29169,
+          "Pressure": 90.54377,
+          "Tactical": 98.94225
+        }
+      ]
+    },
+    {
+      "scope": "Standard",
+      "games": 70,
+      "wins": 36,
+      "minWeightMargin": 8.968442749999994,
+      "players": [
+        {
+          "player": "CH Gayle",
+          "Games": 70.0,
+          "Mat": 70.0,
+          "Inns": 70.0,
+          "Runs": 2684.0,
+          "BF": 1807.0,
+          "Outs": 61.0,
+          "Ave": 44.0,
+          "SR": 148.53348,
+          "Share": 23.24212,
+          "Safe": 61.42857,
+          "UsefulPct": 47.14286,
+          "WinRuns": 1883.0,
+          "WinShare": 29.90313,
+          "WinLead": 47.22222,
+          "TopInWins": 17.0,
+          "GapPerGame": 14.67143,
+          "Carry": 28.57143,
+          "PressBF": 279.0,
+          "PressRuns": 406.0,
+          "PressOut": 10.0,
+          "PressAve": 40.6,
+          "PressSR": 145.51971,
+          "PPBF": 965.0,
+          "PPSR": 126.94301,
+          "MiddleBF": 688.0,
+          "MiddleSR": 163.37209,
+          "DeathBF": 154.0,
+          "DeathSR": 217.53247,
+          "PhaseIndex": 124.71532,
+          "Score": 97.0315,
+          "Rank": 1.0,
+          "Volume": 100.0,
+          "Efficiency": 93.81176,
+          "Consistency": 93.94558,
+          "Wins": 100.0,
+          "Dependency": 100.0,
+          "Pressure": 93.08525,
+          "Tactical": 96.02395
+        },
+        {
+          "player": "V Kohli",
+          "Games": 70.0,
+          "Mat": 70.0,
+          "Inns": 70.0,
+          "Runs": 2345.0,
+          "BF": 1834.0,
+          "Outs": 58.0,
+          "Ave": 40.43103,
+          "SR": 127.8626,
+          "Share": 20.30655,
+          "Safe": 64.28571,
+          "UsefulPct": 50.0,
+          "WinRuns": 1363.0,
+          "WinShare": 21.64523,
+          "WinLead": 22.22222,
+          "TopInWins": 8.0,
+          "GapPerGame": 5.74286,
+          "Carry": 25.71429,
+          "PressBF": 236.0,
+          "PressRuns": 253.0,
+          "PressOut": 15.0,
+          "PressAve": 16.86667,
+          "PressSR": 107.20339,
+          "PPBF": 559.0,
+          "PPSR": 99.10555,
+          "MiddleBF": 1022.0,
+          "MiddleSR": 125.92955,
+          "DeathBF": 253.0,
+          "DeathSR": 199.20949,
+          "PhaseIndex": 103.8798,
+          "Score": 73.05734,
+          "Rank": 3.0,
+          "Volume": 87.3696,
+          "Efficiency": 83.65899,
+          "Consistency": 98.97959,
+          "Wins": 59.72166,
+          "Dependency": 64.57157,
+          "Pressure": 52.51237,
+          "Tactical": 79.98174
+        },
+        {
+          "player": "AB de Villiers",
+          "Games": 70.0,
+          "Mat": 70.0,
+          "Inns": 64.0,
+          "Runs": 1985.0,
+          "BF": 1171.0,
+          "Outs": 47.0,
+          "Ave": 42.23404,
+          "SR": 169.51324,
+          "Share": 17.18912,
+          "Safe": 65.625,
+          "UsefulPct": 50.0,
+          "WinRuns": 1301.0,
+          "WinShare": 20.66063,
+          "WinLead": 16.66667,
+          "TopInWins": 6.0,
+          "GapPerGame": 3.6,
+          "Carry": 11.42857,
+          "PressBF": 302.0,
+          "PressRuns": 510.0,
+          "PressOut": 14.0,
+          "PressAve": 36.42857,
+          "PressSR": 168.87417,
+          "PPBF": 157.0,
+          "PPSR": 140.12739,
+          "MiddleBF": 672.0,
+          "MiddleSR": 145.53571,
+          "DeathBF": 342.0,
+          "DeathSR": 230.11696,
+          "PhaseIndex": 129.87939,
+          "Score": 75.30083,
+          "Rank": 2.0,
+          "Volume": 73.95678,
+          "Efficiency": 97.99323,
+          "Consistency": 100.0,
+          "Wins": 52.193,
+          "Dependency": 32.26874,
+          "Pressure": 94.86277,
+          "Tactical": 100.0
+        }
+      ]
+    },
+    {
+      "scope": "Role adjusted",
+      "games": 70,
+      "wins": 36,
+      "minWeightMargin": 0.22183050000001003,
+      "players": [
+        {
+          "player": "CH Gayle",
+          "Games": 70.0,
+          "Mat": 70.0,
+          "Inns": 70.0,
+          "Runs": 2684.0,
+          "BF": 1807.0,
+          "Outs": 61.0,
+          "Ave": 44.0,
+          "SR": 148.53348,
+          "Share": 23.24212,
+          "Safe": 61.42857,
+          "UsefulPct": 47.14286,
+          "WinRuns": 1883.0,
+          "WinShare": 29.90313,
+          "WinLead": 47.22222,
+          "TopInWins": 17.0,
+          "GapPerGame": 14.67143,
+          "Carry": 28.57143,
+          "PressBF": 279.0,
+          "PressRuns": 406.0,
+          "PressOut": 10.0,
+          "PressAve": 40.6,
+          "PressSR": 145.51971,
+          "PPBF": 965.0,
+          "PPSR": 126.94301,
+          "MiddleBF": 688.0,
+          "MiddleSR": 163.37209,
+          "DeathBF": 154.0,
+          "DeathSR": 217.53247,
+          "PhaseIndex": 124.71532,
+          "Score": 95.99938,
+          "Rank": 1.0,
+          "Volume": 100.0,
+          "Efficiency": 93.81176,
+          "Consistency": 88.73468,
+          "Wins": 97.44481,
+          "Dependency": 100.0,
+          "Pressure": 93.08525,
+          "Tactical": 96.02395
+        },
+        {
+          "player": "V Kohli",
+          "Games": 70.0,
+          "Mat": 70.0,
+          "Inns": 70.0,
+          "Runs": 2345.0,
+          "BF": 1834.0,
+          "Outs": 58.0,
+          "Ave": 40.43103,
+          "SR": 127.8626,
+          "Share": 20.30655,
+          "Safe": 64.28571,
+          "UsefulPct": 50.0,
+          "WinRuns": 1363.0,
+          "WinShare": 21.64523,
+          "WinLead": 22.22222,
+          "TopInWins": 8.0,
+          "GapPerGame": 5.74286,
+          "Carry": 25.71429,
+          "PressBF": 236.0,
+          "PressRuns": 253.0,
+          "PressOut": 15.0,
+          "PressAve": 16.86667,
+          "PressSR": 107.20339,
+          "PPBF": 559.0,
+          "PPSR": 99.10555,
+          "MiddleBF": 1022.0,
+          "MiddleSR": 125.92955,
+          "DeathBF": 253.0,
+          "DeathSR": 199.20949,
+          "PhaseIndex": 103.8798,
+          "Score": 74.12647,
+          "Rank": 3.0,
+          "Volume": 89.93688,
+          "Efficiency": 83.65899,
+          "Consistency": 95.40114,
+          "Wins": 61.557,
+          "Dependency": 69.07032,
+          "Pressure": 52.51237,
+          "Tactical": 79.98174
+        },
+        {
+          "player": "AB de Villiers",
+          "Games": 70.0,
+          "Mat": 70.0,
+          "Inns": 64.0,
+          "Runs": 1985.0,
+          "BF": 1171.0,
+          "Outs": 47.0,
+          "Ave": 42.23404,
+          "SR": 169.51324,
+          "Share": 17.18912,
+          "Safe": 65.625,
+          "UsefulPct": 50.0,
+          "WinRuns": 1301.0,
+          "WinShare": 20.66063,
+          "WinLead": 16.66667,
+          "TopInWins": 6.0,
+          "GapPerGame": 3.6,
+          "Carry": 11.42857,
+          "PressBF": 302.0,
+          "PressRuns": 510.0,
+          "PressOut": 14.0,
+          "PressAve": 36.42857,
+          "PressSR": 168.87417,
+          "PPBF": 157.0,
+          "PPSR": 140.12739,
+          "MiddleBF": 672.0,
+          "MiddleSR": 145.53571,
+          "DeathBF": 342.0,
+          "DeathSR": 230.11696,
+          "PhaseIndex": 129.87939,
+          "Score": 90.71975,
+          "Rank": 2.0,
+          "Volume": 96.01131,
+          "Efficiency": 97.99323,
+          "Consistency": 100.0,
+          "Wins": 88.54693,
+          "Dependency": 64.53508,
+          "Pressure": 94.86277,
+          "Tactical": 100.0
+        }
+      ]
+    }
+  ],
+  "sharedTeamRuns": 12252,
+  "trioRuns": 7537,
+  "seasons": [
+    {
+      "year": 2011,
+      "games": 12,
+      "scores": {
+        "CH Gayle": 84.5,
+        "V Kohli": 60.62653,
+        "AB de Villiers": 42.63345
+      },
+      "skipped": ""
+    },
+    {
+      "year": 2012,
+      "games": 14,
+      "scores": {
+        "CH Gayle": 99.87539,
+        "V Kohli": 42.40239,
+        "AB de Villiers": 47.76613
+      },
+      "skipped": ""
+    },
+    {
+      "year": 2013,
+      "games": 14,
+      "scores": {
+        "CH Gayle": 93.46874,
+        "V Kohli": 87.054,
+        "AB de Villiers": 59.44519
+      },
+      "skipped": ""
+    },
+    {
+      "year": 2014,
+      "games": 9,
+      "scores": {
+        "CH Gayle": 58.7671,
+        "V Kohli": 48.75313,
+        "AB de Villiers": 100.0
+      },
+      "skipped": ""
+    },
+    {
+      "year": 2015,
+      "games": 12,
+      "scores": {
+        "CH Gayle": 88.96131,
+        "V Kohli": 69.66973,
+        "AB de Villiers": 85.21398
+      },
+      "skipped": ""
+    },
+    {
+      "year": 2016,
+      "games": 10,
+      "scores": {
+        "CH Gayle": 48.82433,
+        "V Kohli": 92.69089,
+        "AB de Villiers": 82.7811
+      },
+      "skipped": "PressAve"
+    },
+    {
+      "year": 2017,
+      "games": 5,
+      "scores": {
+        "CH Gayle": 42.75238,
+        "V Kohli": 82.5,
+        "AB de Villiers": 52.6915
+      },
+      "skipped": "WinShare, WinLead, PressAve, PressSR"
+    }
+  ],
+  "exclusions": [
+    {
+      "year": 2011,
+      "scores": {
+        "CH Gayle": 95.09306,
+        "V Kohli": 80.89376,
+        "AB de Villiers": 78.53655
+      }
+    },
+    {
+      "year": 2012,
+      "scores": {
+        "CH Gayle": 91.75277,
+        "V Kohli": 85.11321,
+        "AB de Villiers": 76.93219
+      }
+    },
+    {
+      "year": 2013,
+      "scores": {
+        "CH Gayle": 97.09963,
+        "V Kohli": 73.69268,
+        "AB de Villiers": 74.20255
+      }
+    },
+    {
+      "year": 2014,
+      "scores": {
+        "CH Gayle": 97.98381,
+        "V Kohli": 77.53551,
+        "AB de Villiers": 66.06042
+      }
+    },
+    {
+      "year": 2015,
+      "scores": {
+        "CH Gayle": 98.89907,
+        "V Kohli": 77.9945,
+        "AB de Villiers": 68.90336
+      }
+    },
+    {
+      "year": 2016,
+      "scores": {
+        "CH Gayle": 97.84596,
+        "V Kohli": 66.62381,
+        "AB de Villiers": 65.03507
+      }
+    },
+    {
+      "year": 2017,
+      "scores": {
+        "CH Gayle": 97.00547,
+        "V Kohli": 75.23411,
+        "AB de Villiers": 72.76182
+      }
+    }
+  ],
+  "fullExclusions": [
+    {
+      "year": 2011,
+      "scores": {
+        "CH Gayle": 90.9901,
+        "V Kohli": 87.97174,
+        "AB de Villiers": 79.13883
+      }
+    },
+    {
+      "year": 2012,
+      "scores": {
+        "V Kohli": 94.11289,
+        "CH Gayle": 88.63554,
+        "AB de Villiers": 78.30417
+      }
+    },
+    {
+      "year": 2013,
+      "scores": {
+        "CH Gayle": 93.59302,
+        "V Kohli": 86.28152,
+        "AB de Villiers": 80.72147
+      }
+    },
+    {
+      "year": 2014,
+      "scores": {
+        "CH Gayle": 96.0689,
+        "V Kohli": 86.3681,
+        "AB de Villiers": 72.40868
+      }
+    },
+    {
+      "year": 2015,
+      "scores": {
+        "CH Gayle": 95.29645,
+        "V Kohli": 86.93234,
+        "AB de Villiers": 74.47871
+      }
+    },
+    {
+      "year": 2016,
+      "scores": {
+        "CH Gayle": 99.14013,
+        "V Kohli": 76.65298,
+        "AB de Villiers": 69.69607
+      }
+    },
+    {
+      "year": 2017,
+      "scores": {
+        "CH Gayle": 95.61127,
+        "V Kohli": 84.64713,
+        "AB de Villiers": 76.62636
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "player": "CH Gayle",
+      "state": "Fail",
+      "Games": 27.0,
+      "WinsN": 9.0,
+      "WinPct": 33.33333
+    },
+    {
+      "player": "CH Gayle",
+      "state": "Success",
+      "Games": 38.0,
+      "WinsN": 26.0,
+      "WinPct": 68.42105
+    },
+    {
+      "player": "V Kohli",
+      "state": "Fail",
+      "Games": 25.0,
+      "WinsN": 11.0,
+      "WinPct": 44.0
+    },
+    {
+      "player": "V Kohli",
+      "state": "Success",
+      "Games": 40.0,
+      "WinsN": 23.0,
+      "WinPct": 57.5
+    },
+    {
+      "player": "AB de Villiers",
+      "state": "Fail",
+      "Games": 27.0,
+      "WinsN": 8.0,
+      "WinPct": 29.62963
+    },
+    {
+      "player": "AB de Villiers",
+      "state": "Success",
+      "Games": 32.0,
+      "WinsN": 21.0,
+      "WinPct": 65.625
+    }
+  ],
+  "rescue": [
+    {
+      "player": "CH Gayle",
+      "Games": 9.0,
+      "Inns": 9.0,
+      "Runs": 131.0,
+      "Ave": 16.375,
+      "SR": 85.06494,
+      "WinsN": 1.0
+    },
+    {
+      "player": "V Kohli",
+      "Games": 11.0,
+      "Inns": 11.0,
+      "Runs": 266.0,
+      "Ave": 29.55556,
+      "SR": 117.69912,
+      "WinsN": 1.0
+    },
+    {
+      "player": "AB de Villiers",
+      "Games": 10.0,
+      "Inns": 10.0,
+      "Runs": 247.0,
+      "Ave": 27.44444,
+      "SR": 136.46409,
+      "WinsN": 1.0
+    }
+  ],
+  "after": [
+    {
+      "player": "CH Gayle",
+      "AfterR": 61,
+      "AfterB": 60
+    },
+    {
+      "player": "V Kohli",
+      "AfterR": 109,
+      "AfterB": 78
+    },
+    {
+      "player": "AB de Villiers",
+      "AfterR": 221,
+      "AfterB": 155
+    }
+  ],
+  "splits": [
+    {
+      "player": "CH Gayle",
+      "split": "First",
+      "Games": 37.0,
+      "Inns": 37.0,
+      "Runs": 1440.0,
+      "Ave": 41.14286,
+      "SR": 159.11602
+    },
+    {
+      "player": "CH Gayle",
+      "split": "Chase",
+      "Games": 39.0,
+      "Inns": 39.0,
+      "Runs": 1456.0,
+      "Ave": 45.5,
+      "SR": 146.77419
+    },
+    {
+      "player": "V Kohli",
+      "split": "First",
+      "Games": 37.0,
+      "Inns": 37.0,
+      "Runs": 1520.0,
+      "Ave": 46.06061,
+      "SR": 138.55971
+    },
+    {
+      "player": "V Kohli",
+      "split": "Chase",
+      "Games": 39.0,
+      "Inns": 39.0,
+      "Runs": 1106.0,
+      "Ave": 38.13793,
+      "SR": 125.8248
+    },
+    {
+      "player": "AB de Villiers",
+      "split": "First",
+      "Games": 37.0,
+      "Inns": 36.0,
+      "Runs": 1221.0,
+      "Ave": 46.96154,
+      "SR": 177.47093
+    },
+    {
+      "player": "AB de Villiers",
+      "split": "Chase",
+      "Games": 39.0,
+      "Inns": 34.0,
+      "Runs": 794.0,
+      "Ave": 30.53846,
+      "SR": 154.17476
+    }
+  ],
+  "sources": {
+    "combinations.csv": "348e99c941ee963301c1e6df3ecb9cce4ae666e089284b0b0016134c0acf3bab",
+    "exclusions.csv": "9e596e26c0d0660a771f3b2d1f5982a8762214e3b8fb782101e30618b0baa708",
+    "matches.csv": "6de44dedf1a93e8c44565a5b51a4e35d4dee38446abfc761bb01f5e3d4aa31bd",
+    "outcomes.csv": "20476b2a87c342d0cd55c07885f3d59d996cc0972573e91f3caec3817ff68fe8",
+    "pairs.csv": "34e3f23f9b8fa80388de31212dcddcd984250a93f85cd40dbfdd807d16687773",
+    "rankings.csv": "992e8ca79168a15721dbb7112e733c3bfe2e227664ec4ff6587401cf67846a1e",
+    "rescue_matches.csv": "0ffbbdbd7f3473992ad7dcc3b4c21df4a322e318e454cc0b6de4bf166667ad7e",
+    "seasons.csv": "c640adb70158c49a4cd1caa683d3830938df4b1f2a2285ba1b79417d4c74d18b",
+    "splits.csv": "42b623f2ae135393c4744cd17420af227a9a1017478d11f94abb881d1baf24e1"
+  }
+}
