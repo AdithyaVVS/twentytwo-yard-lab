@@ -2,6 +2,7 @@
 Run from any directory: python research/rcb-batting-importance/build_snapshot.py
 Uses only the Python standard library. Does not re-estimate the original league baselines.
 """
+import argparse
 import csv
 import hashlib
 import itertools
@@ -43,6 +44,9 @@ def aggregate(rows, player, fields):
     return {f: sum(int(r[f]) for r in rows if r["Player"] == player) for f in fields}
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Validate and compare without rewriting the published JSON")
+    args = parser.parse_args()
     ranks, seasons, exclusions = map(read, ["rankings", "seasons", "exclusions"])
     for table in (ranks, seasons, exclusions):
         validate_rankings(table)
@@ -102,8 +106,12 @@ def main():
     snapshot=dict(weights=WEIGHTS,players=PLAYERS,models=models,sharedTeamRuns=total,trioRuns=trio,
                   seasons=season_rows,exclusions=omit,fullExclusions=full_omit,outcomes=outcomes,rescue=rescue,after=after,splits=split,
                   sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCE.glob("*.csv"))})
-    OUT.parent.mkdir(parents=True,exist_ok=True)
-    OUT.write_text(json.dumps(snapshot,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    if args.check:
+        if not OUT.exists() or json.loads(OUT.read_text(encoding="utf-8")) != snapshot:
+            raise SystemExit("Published research snapshot differs from the validated CSVs.")
+    else:
+        OUT.parent.mkdir(parents=True,exist_ok=True)
+        OUT.write_text(json.dumps(snapshot,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print("Snapshot validated:", OUT)
     print("Shared runs:",trio,total,round(100*trio/total,2))
     for m in models: print(m["scope"],"minimum weight-test lead",round(m["minWeightMargin"],3))

@@ -129,3 +129,31 @@ def test_meta(client):
     data = client.get("/meta").json()
     assert data["teams"] == [CSK, MI]
     assert data["coverage"]["latest_match"] == "2021-04-05"
+
+
+def test_past_end_page_preserves_total(client):
+    first = client.post("/stats/query", json={"discipline": "batting", "limit": 1}).json()
+    later = client.post("/stats/query", json={"discipline": "batting", "limit": 1, "offset": 99}).json()
+    assert later == {"rows": [], "total": first["total"]}
+
+
+def test_live_coverage_counts_and_readiness(client):
+    response = client.get("/meta")
+    assert response.status_code == 200
+    coverage = response.json()["coverage"]
+    assert coverage["matches"] == 3 and coverage["players"] == 4 and coverage["deliveries"] > 0
+    assert client.get("/health/ready").json() == {"status": "ready"}
+
+
+def test_cached_real_sql_result(client):
+    import api.main as api
+    from unittest.mock import patch
+    api.cache.clear()
+    body = {"discipline": "bowling", "minimum": {"balls": 1}}
+    first = client.post("/stats/query", json=body)
+    assert first.status_code == 200 and first.headers["X-Cache"] == "MISS"
+    with patch.object(api.psycopg, "connect", side_effect=RuntimeError("cache opened DB")):
+        second = client.post("/stats/query", json=body)
+    assert second.status_code == 200 and second.headers["X-Cache"] == "HIT"
+    assert first.json() == second.json()
+    api.cache.clear()

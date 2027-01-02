@@ -20,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </header>
         <main id="main-content">{children}</main>
-        <footer className="site-shell site-footer"><span>The 22 Yard Lab · Independent cricket analytics</span><span>Ball-by-ball data: <a href="https://cricsheet.org/" target="_blank" rel="noreferrer">Cricsheet</a> · <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noreferrer">ODC-By</a></span></footer>
+        <footer className="site-shell site-footer"><span>The 22 Yard Lab · Independent cricket analytics · <Link href="/methodology">Data &amp; methodology</Link></span><span>Ball-by-ball data: <a href="https://cricsheet.org/" target="_blank" rel="noreferrer">Cricsheet</a> · <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noreferrer">ODC-By</a></span></footer>
       </body>
     </html>
   );

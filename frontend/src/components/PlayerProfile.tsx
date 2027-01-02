@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ApiError, statsRequest } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { allColumns, coreColumns, formatMetric, metricLabel, metricOrder, type Discipline, type StatsRow } from "@/lib/stats";
 import { seasonRange, type DisciplineProfile, type PlayerProfileData } from "@/lib/players";
@@ -154,13 +155,12 @@ export default function PlayerProfile({ playerId }: { playerId: string }) {
     const controller = new AbortController();
     async function get() {
       try {
-        const response = await fetch(`/api/players/${encodeURIComponent(playerId)}`, { signal: controller.signal, cache: "no-store" });
-        if (response.status === 404) { if (!controller.signal.aborted) setLoad({ data: null, error: "This player could not be found in the IPL database.", missing: true }); return; }
-        if (!response.ok) throw new Error("Could not load the player profile. Check that the statistics API is running.");
-        const data: PlayerProfileData = await response.json();
+        const data = await statsRequest<PlayerProfileData>(`/api/players/${encodeURIComponent(playerId)}`, { signal: controller.signal });
         if (!controller.signal.aborted) setLoad({ data, error: "" });
       } catch (error) {
-        if (!controller.signal.aborted) setLoad({ data: null, error: error instanceof Error ? error.message : "The profile is unavailable." });
+        if (!controller.signal.aborted) setLoad(error instanceof ApiError && error.status === 404
+          ? { data: null, error: "This player could not be found in the IPL database.", missing: true }
+          : { data: null, error: error instanceof Error ? error.message : "The profile is unavailable." });
       }
     }
     void get();

@@ -440,3 +440,36 @@ tbody tr:nth-child(even) .sorted { background:#e3efe4; }
 @media (max-width:480px) {
   .category-table th:first-child { white-space:normal; overflow-wrap:anywhere; line-height:1.35; }
 }
+
+/* Data & methodology */
+.data-guide { max-width:1040px; }
+.coverage-box a { font-size:.74rem; font-weight:700; }
+.guide-panel { background:white; border:1px solid var(--line); padding:clamp(18px,3vw,29px); border-radius:var(--radius); margin:20px 0; }
+.guide-coverage-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:19px 0 12px; }
+.guide-coverage-grid>div { padding:15px; background:#eff3ed; border-radius:8px; display:flex; flex-direction:column; gap:4px; }
+.guide-coverage-grid strong { font-size:clamp(1.25rem,3vw,2rem); line-height:1.1; letter-spacing:-.045em; color:var(--deep); font-variant-numeric:tabular-nums; }
+.guide-coverage-grid span { color:var(--muted); font-size:.77rem; }
+.guide-status { margin-top:14px; font-size:.9rem; color:var(--muted); }
+.guide-status button { margin-top:12px; }
+.guide-controls { display:flex; gap:15px; align-items:center; margin:16px 0; }
+.guide-controls .segmented { margin:0; flex:1; max-width:300px; }
+.guide-controls input { min-width:0; flex:1; border:1px solid var(--line); border-radius:8px; background:#fafbf8; padding:9px 12px; font-size:.88rem; }
+.guide-metric-list { margin:0 0 18px; }
+.guide-metric-list>div { display:grid; grid-template-columns:minmax(145px,.75fr) 2fr; gap:12px; padding:11px 3px; border-top:1px solid var(--line); align-items:start; }
+.guide-metric-list dt { font-weight:700; font-size:.88rem; }
+.guide-metric-list dd { margin:0; font-size:.87rem; color:#475b51; }
+.guide-formula { display:block; color:var(--green); font-size:.77rem; margin-top:4px; }
+.guide-rules { margin-top:32px; }
+.guide-card-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+.guide-card-grid article { padding:18px; background:white; border:1px solid var(--line); border-radius:10px; }
+.guide-card-grid p,.guide-source p { color:var(--muted); font-size:.9rem; margin-top:8px; }
+.guide-card-grid a { display:inline-block; margin-top:8px; font-size:.85rem; font-weight:700; }
+.guide-source { margin-top:28px; }
+@media(max-width:600px) {
+  .guide-coverage-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .guide-coverage-grid>div { padding:11px; }
+  .guide-controls { flex-direction:column; align-items:stretch; gap:9px; }
+  .guide-controls .segmented { max-width:none; }
+  .guide-metric-list>div { grid-template-columns:1fr; gap:2px; }
+  .guide-card-grid { grid-template-columns:1fr; }
+}

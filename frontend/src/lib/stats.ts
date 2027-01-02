@@ -10,7 +10,7 @@ export type StatsQuery = {
   sort_by: string; order: "asc" | "desc"; limit: number; offset: number;
 };
 export type Meta = {
-  coverage: { first_season: number; last_season: number; latest_match: string; source: string };
+  coverage: { first_season: number; last_season: number; latest_match: string; source: string; matches?: number; players?: number; deliveries?: number };
   teams: string[]; grounds: string[];
   metrics: Record<Discipline, Record<string, string>>;
 };
@@ -80,7 +80,7 @@ export function summarize(q: StatsQuery): string[] {
 export function queryError(q: StatsQuery): string | null {
   if (q.filters.season_from && q.filters.season_to && q.filters.season_from > q.filters.season_to) return "The starting season must be no later than the ending season.";
   if (q.filters.team && q.filters.team === q.filters.opposition) return "Team and opposition must be different.";
-  for (const value of Object.values(q.minimum)) if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) return "Minimums must be non-negative whole numbers.";
+  for (const value of Object.values(q.minimum)) if (value !== undefined && (!Number.isSafeInteger(value) || value < 0 || value > 2147483647)) return "Minimums must be whole numbers from zero to 2,147,483,647.";
   return null;
 }
 

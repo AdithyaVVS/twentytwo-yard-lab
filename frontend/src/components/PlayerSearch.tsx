@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
+import { statsRequest } from "@/lib/api";
 import { profileHref, seasonRange, type PlayerMatch } from "@/lib/players";
 
 type SearchState = { term: string; players: PlayerMatch[]; error: string };
@@ -24,14 +25,10 @@ export default function PlayerSearch() {
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
-        const response = await fetch(`/api/players/search?q=${encodeURIComponent(term)}&limit=8`, {
-          signal: controller.signal, cache: "no-store",
-        });
-        if (!response.ok) throw new Error("Search is unavailable. Check the API and try again.");
-        const data: { players: PlayerMatch[] } = await response.json();
+        const data = await statsRequest<{ players: PlayerMatch[] }>(`/api/players/search?q=${encodeURIComponent(term)}&limit=8`, { signal: controller.signal });
         if (!controller.signal.aborted) setSearch({ term, players: data.players, error: "" });
-      } catch {
-        if (!controller.signal.aborted) setSearch({ term, players: [], error: "Search is unavailable. Edit the search or press Enter to retry." });
+      } catch (error) {
+        if (!controller.signal.aborted) setSearch({ term, players: [], error: (error instanceof Error ? error.message : "Search is unavailable.") + " Press Enter to retry." });
       }
     }, 250);
     return () => { window.clearTimeout(timer); controller.abort(); };

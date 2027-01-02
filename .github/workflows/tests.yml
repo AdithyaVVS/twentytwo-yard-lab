@@ -20,3 +20,5 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: python -m pytest
+      - run: python -m scripts.export_metrics --check
+      - run: python research/rcb-batting-importance/build_snapshot.py --check

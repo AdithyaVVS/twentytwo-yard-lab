@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Last updated: 2026-12-31. Stage: **Milestone 1 (data pipeline) complete and verified on owner's laptop.**
+Last updated: 2027-01-02. Stage: **Milestone 4 committed (5a9c4c1); Milestone 5 production-readiness update implemented and tested in workspace, pending owner verification.**
 
 ## Vision (confirmed by owner)
 Public IPL cricket website with two equal pillars: **Stats Explorer** and **Research & Analysis**.
@@ -105,12 +105,31 @@ Weights: volume 15, efficiency 15, consistency 10, match-winning 20, dependency 
   Sehwag 174.30, SA Yadav 166.83, YK Pathan 159.92, Buttler 156.93, Ishan Kishan 155.15.
 - `python -m query.crosscheck`: compares RCB 2011-2017 figures with the owner's research.
 
+## Milestones 3–4 (owner verified and committed)
+- Next.js Stats Explorer with preset queries, filters, pagination, sortable results, metric definitions, player search and player profiles; 32 backend tests passed on the owner's laptop.
+- Research landing page and first RCB article with four model comparisons, methodology, original research tables, live Explorer links and mobile layout.
+- Research CSV exports frozen under research/rcb-batting-importance; snapshot builder checks weights and match-level exports. 61.52% of team runs in shared XI came from trio. All four model variants favour Gayle, but Kohli leads full-era leave-2012-out.
+- Milestone 4 Git commit 5a9c4c1, pushed successfully. Source ZIP tracked to allow public download.
+
+## Milestone 5: production readiness (pending local verification)
+- Process-local bounded LRU 5-minute cache for successful stats/meta/search/profile replies; cache hits open no database connection. Limits 512 entries, 16 MiB payload, 256 KiB per reply; disable with CACHE_TTL_SECONDS=0.
+- Process-local fixed window request limits (180/peer/minute, 360 total/minute), 16 KiB POST body, bounded query spec, 4 DB slots, 5 s connection and statement timeouts. Proxy clients may share a rate budget.
+- /health/live independent of PostgreSQL; /health/ready checks nonempty matches and views, uncached.
+- /meta now supplies live match, player and delivery counts. /methodology shows coverage and searchable static glossary, formula notes; glossary remains accessible when API is unavailable.
+- Fixed pagination total on a page beyond the end. Added safe API error messages and shared frontend request handling.
+- CI includes frontend lint, type-check, production build, glossary and reproducibility checks; not yet run on GitHub for M5.
+- Serial benchmark script reports HIT/MISS timings and checks repeated output equality. Workspace ran on tiny 3-match fixture, not complete IPL data; owner should run on actual 1,243-match DB.
+- Local development unchanged; deployment/README.md, requirements-api.txt and optional Dockerfile.api prepare portable deployment. No hosted accounts/resources created. Docker image not built in workspace.
+- Workspace verification: 45 tests passed on PostgreSQL 16, actual frontend npm lock install, lint, TypeScript, production build and Chromium integration (real fixture API and DB). Two non-blocking Python dependency warnings plus existing ESLint peer-dependency warning.
+
 ## Known limitations
-- No matches-played column yet; no fielding; no team or partnership statistics.
-- `total` is 0 when offset is past the last row.
-- No player search, rate limiting or caching yet.
+- Explorer does not expose a matches-played metric; profiles show recorded listed matches, not confirmed participation. No fielding, team or partnership statistics.
+- Cache and quotas are single-process only, not distributed. Cache staleness is up to TTL unless server is restarted after ingestion. Concurrent identical misses can repeat computation.
+- Need official IPL record crosscheck and suspended match audit; hosted costs/limits and monetisation decision remain open.
+- AI statistical and research assistants not yet implemented. Free quota exhaustion must not break non-AI features.
 
 ## Next steps
-1. Confirm Milestone 2 is committed and pushed; check the GitHub Actions run.
-2. Milestone 3: Next.js front end, starting with the Stats Explorer (check Node.js is installed).
-3. Player search and profiles; then homepage and the first article.
+1. Owner runs M5 tests, real-IPL benchmark, local UI and confirms GitHub Actions after committing.
+2. Verify current free hosting terms and choose deployment plan; deploy only after owner approval.
+3. V1.1 natural-language statistical assistant via validated StatsQuery (not free-form SQL).
+4. V1.2 evidence-based research assistant with appropriate retrieval and evaluations.

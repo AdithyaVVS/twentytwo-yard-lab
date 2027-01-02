@@ -111,6 +111,12 @@ def run(conn, query: StatsQuery, *, player_id: str | None = None, breakdown: str
     with conn.cursor(row_factory=dict_row) as cur:
         rows = cur.execute(sql, params).fetchall()
     total = rows[0]["total_rows"] if rows else 0
+    # A window count is absent when the requested page is past the end.
+    # Only in that case, repeat with a one-row first page to recover the true total.
+    if not rows and query.offset:
+        first = run(conn, query.model_copy(update={"offset": 0, "limit": 1}),
+                    player_id=player_id, breakdown=breakdown)
+        total = first["total"]
     for rank, row in enumerate(rows, start=query.offset + 1):
         del row["total_rows"]
         row["rank"] = rank

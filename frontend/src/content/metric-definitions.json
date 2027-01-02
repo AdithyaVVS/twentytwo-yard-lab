@@ -1,0 +1,32 @@
+{
+  "batting": {
+    "innings": "Innings in which the player batted",
+    "not_outs": "Innings ended not out",
+    "runs": "Runs off the bat",
+    "balls": "Balls faced, excluding wides",
+    "highest": "Highest score",
+    "average": "Runs per dismissal",
+    "strike_rate": "Runs per 100 balls",
+    "hundreds": "Scores of 100 or more",
+    "fifties": "Scores from 50 to 99",
+    "ducks": "Out without scoring",
+    "fours": "Fours hit to the boundary",
+    "sixes": "Sixes",
+    "dot_percentage": "Share of balls faced with no run off the bat",
+    "boundary_run_percentage": "Share of runs that came in fours and sixes",
+    "balls_per_boundary": "Balls faced per four or six",
+    "non_boundary_strike_rate": "Strike rate on balls that were not hit for four or six"
+  },
+  "bowling": {
+    "innings": "Innings in which the player bowled",
+    "balls": "Legal balls bowled",
+    "runs": "Runs conceded, excluding byes, leg byes and penalties",
+    "wickets": "Wickets credited to the bowler",
+    "average": "Runs conceded per wicket",
+    "economy": "Runs conceded per six balls",
+    "strike_rate": "Balls per wicket",
+    "four_wicket_hauls": "Innings with four or more wickets",
+    "dot_percentage": "Share of legal balls with no run off the bat",
+    "best": "Best figures in an innings"
+  }
+}

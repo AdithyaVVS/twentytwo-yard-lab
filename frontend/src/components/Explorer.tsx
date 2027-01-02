@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { statsRequest } from "@/lib/api";
 import { profileHref } from "@/lib/players";
 import {
   type Discipline, type Filters, type Minimum, type Meta, type Outcome, type StatsQuery, type StatsResult,
@@ -10,18 +11,6 @@ import {
 const outcomes: Outcome[] = ["won", "lost", "tied", "no result"];
 const capitalize = (s: string) => s[0].toUpperCase() + s.slice(1);
 const numberOrUndefined = (s: string) => s === "" ? undefined : Number(s);
-async function jsonRequest<T>(path: string, options: RequestInit): Promise<T> {
-  const response = await fetch(path, options);
-  if (!response.ok) {
-    let detail = "";
-    try {
-      const data = await response.json();
-      detail = typeof data.detail === "string" ? data.detail : "";
-    } catch { /* upstream may respond with HTML */ }
-    throw new Error(detail || `Request failed (HTTP ${response.status}). Check that the statistics API is running.`);
-  }
-  return response.json() as Promise<T>;
-}
 export default function Explorer({ initialPreset }: { initialPreset?: string }) {
   const initial = [...presets, ...researchPresets].find(p => p.id === initialPreset)?.query ?? defaultQuery();
   const [draft, setDraft] = useState<StatsQuery>(initial);
@@ -38,14 +27,14 @@ export default function Explorer({ initialPreset }: { initialPreset?: string }) 
   const [requestId, setRequestId] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
-    jsonRequest<Meta>("/api/meta", { signal: controller.signal, cache: "no-store" })
+    statsRequest<Meta>("/api/meta", { signal: controller.signal, cache: "no-store" })
       .then(value => { if (!controller.signal.aborted) { setMeta(value); setMetaError(""); } })
       .catch(err => { if (!controller.signal.aborted) setMetaError(err.message); });
     return () => controller.abort();
   }, [metaRetry]);
   useEffect(() => {
     const controller = new AbortController();
-    jsonRequest<StatsResult>("/api/stats/query", {
+    statsRequest<StatsResult>("/api/stats/query", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(applied), signal: controller.signal,
     }).then(value => { if (!controller.signal.aborted) { setResult(value); setLoading(false); } })
       .catch(err => { if (!controller.signal.aborted) { setError(err.message); setLoading(false); } });
@@ -105,7 +94,7 @@ export default function Explorer({ initialPreset }: { initialPreset?: string }) 
 
   return <div className="site-shell explorer">
     <div className="page-heading explorer-heading"><div><p className="kicker">IPL STATISTICS</p><h1>Stats Explorer<span className="accent">.</span></h1><p>Choose a situation, compare the numbers, find the outliers.</p></div>
-      <div className="coverage-box">{meta ? <><strong>{meta.coverage.first_season}–{meta.coverage.last_season}</strong><span>IPL · through {meta.coverage.latest_match}</span></> : <span>{metaError ? "Coverage unavailable" : "Loading coverage…"}</span>}</div>
+      <div className="coverage-box">{meta ? <><strong>{meta.coverage.first_season}–{meta.coverage.last_season}</strong><span>IPL · through {meta.coverage.latest_match}</span><Link href="/methodology">Coverage &amp; definitions →</Link></> : <span>{metaError ? "Coverage unavailable" : "Loading coverage…"}</span>}</div>
     </div>
     {metaError && <div className="message error" role="alert">Could not load filter options. {metaError} <button onClick={() => { setMetaError(""); setMetaRetry(v => v + 1); }}>Retry metadata</button></div>}
     <div className="preset-grid explorer-presets">{presets.map(p => <button className="preset-card" key={p.id} onClick={() => preset(p.query)}><strong>{p.title}</strong><span>{p.detail}</span><span className="preset-arrow" aria-hidden="true">→</span></button>)}</div>
