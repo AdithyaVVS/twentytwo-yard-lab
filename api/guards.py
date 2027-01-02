@@ -85,8 +85,9 @@ class RequestBudget:
 
 class RequestGuard:
     """Limit rate and cap actual incoming POST bytes (even without Content-Length)."""
-    def __init__(self, app, budget, max_body=16*1024):
+    def __init__(self, app, budget, max_body=16*1024, assistant_budget=None):
         self.app, self.budget, self.max_body = app, budget, max_body
+        self.assistant_budget = assistant_budget
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -94,7 +95,10 @@ class RequestGuard:
             return
         if scope["path"] != "/health/live":
             peer = scope.get("client") or ("unknown", 0)
-            allowed, retry = self.budget.allow(peer[0])
+            path = scope["path"]
+            limiter = self.assistant_budget if self.assistant_budget is not None and (
+                path == "/assistant" or path.startswith("/assistant/")) else self.budget
+            allowed, retry = limiter.allow(peer[0])
             if not allowed:
                 await JSONResponse({"detail": "Too many requests. Please wait and try again."},
                                    status_code=429, headers={"Retry-After": str(retry),

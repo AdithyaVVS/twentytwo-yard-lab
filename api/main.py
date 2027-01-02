@@ -11,6 +11,9 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from api.guards import RequestBudget, RequestGuard, ResponseCache
+from api.assistant_runtime import AssistantRuntime
+from assistant.contracts import AssistantRequest, Catalog
+from assistant.service import execute_raw_plan
 from pipeline.config import DATABASE_URL
 from query.engine import BadQuery, run
 from query.metrics import DEFAULT_SORT, METRICS
@@ -21,7 +24,9 @@ logger = logging.getLogger(__name__)
 app = FastAPI(title="The 22 Yard Lab: IPL statistics")
 cache = ResponseCache(ttl=int(os.getenv("CACHE_TTL_SECONDS", "300")))
 budget = RequestBudget()
-app.add_middleware(RequestGuard, budget=budget)
+assistant_budget = RequestBudget(per_peer=20, total=60)
+app.add_middleware(RequestGuard, budget=budget, assistant_budget=assistant_budget)
+assistant_runtime = AssistantRuntime.from_env(DATABASE_URL)
 db_slots = BoundedSemaphore(4)
 
 
@@ -172,3 +177,35 @@ def player_profile(player_id: str = Path(min_length=1, max_length=80), conn=Depe
             raise HTTPException(status_code=404, detail="Player not found")
         return result
     return cached(conn, "profile", player_id, calculate)
+
+
+def load_assistant_catalog():
+    conn = LazyConnection(DATABASE_URL)
+    try:
+        # Reuse trusted metadata already in the regular API's cache if present.
+        meta_key = (conn.namespace, "meta", "")
+        found = cache.get(meta_key)
+        if found is not None:
+            return Catalog.from_meta(json.loads(found))
+        return Catalog.from_meta(build_meta(conn))
+    finally:
+        conn.close()
+
+
+def execute_assistant_plan(raw, catalog):
+    conn = LazyConnection(DATABASE_URL)
+    try:
+        return execute_raw_plan(raw, catalog, conn)
+    finally:
+        conn.close()
+
+
+@app.get("/assistant/status")
+def assistant_status():
+    return JSONResponse(assistant_runtime.status(), headers={"Cache-Control": "no-store"})
+
+
+@app.post("/assistant/query")
+def assistant_query(request: AssistantRequest):
+    reply = assistant_runtime.answer(request, load_assistant_catalog, execute_assistant_plan)
+    return JSONResponse(reply.body, status_code=reply.http_status, headers=reply.headers)

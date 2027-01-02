@@ -180,6 +180,20 @@ def extract_arguments(body: Any) -> str:
         raise PlannerUnavailable("Provider did not return one valid tool envelope") from None
 
 
+class ProviderRateLimited(PlannerUnavailable):
+    """A sanitized upstream 429, with bounded retry guidance."""
+    def __init__(self, retry_after=60):
+        super().__init__("Provider rate limit reached")
+        self.retry_after = retry_after
+
+
+def _retry_seconds(value):
+    try:
+        return max(1, min(86400, int(value)))
+    except (TypeError, ValueError):
+        return 60
+
+
 class GroqPlanner:
     """One HTTPS request, no retries, no fallback models or second LLM call.
 
@@ -209,6 +223,8 @@ class GroqPlanner:
                     headers={"Authorization": f"Bearer {self._key}",
                              "Accept": "application/json"},
                 ) as response:
+                    if response.status_code == 429:
+                        raise ProviderRateLimited(_retry_seconds(response.headers.get("Retry-After")))
                     if response.status_code != 200:
                         # Keep only safe status information, not provider text.
                         raise PlannerUnavailable(f"Provider HTTP {response.status_code}")
